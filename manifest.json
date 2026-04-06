@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "AI Redirector (ChatGPT + Gemini)",
+  "version": "3.0",
+  "description": "Send prompts to a secure custom API and show only its responses",
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+   "host_permissions": [
+    "https://promptvault-be.icyglacier-42c5ba68.eastus.azurecontainerapps.io/*",
+    "https://api-promptvault.g360technologies.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content-chatgpt.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://aistudio.google.com/*"
+      ],
+      "js": ["content-gemini.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "storage": {
+    "managed_schema": "schema.json"
+  }
+}

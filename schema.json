@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "apiUrl": {
+      "title": "API Base URL",
+      "description": "Base URL for PromptVault backend (no endpoint suffix, e.g. https://api-promptvault.g360technologies.com)",
+      "type": "string",
+      "default": "https://api-promptvault.g360technologies.com"
+    },
+    "email": {
+      "title": "User Email",
+      "description": "User email address for API requests (required)",
+      "type": "string"
+    }
+  }
+}
